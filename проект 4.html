@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ИнфоТест — Тесты по информатике</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NOISE OVERLAY -->
+
+  <div class="noise"></div>
+
+  <!-- CURSOR -->
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- ===== ЭКРАН: ГЛАВНЫЙ ===== -->
+
+  <div class="screen active" id="screen-home">
+    <header class="home-header">
+      <div class="logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">ИНФО</span>
+        <span class="logo-accent">ТЕСТ</span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <div class="header-tag">v2.0 // adaptive learning system</div>
+    </header>
+
+```
+<main class="home-main">
+  <div class="hero-left">
+    <div class="hero-label">// СИСТЕМА АДАПТИВНОГО ТЕСТИРОВАНИЯ</div>
+    <h1 class="hero-title">
+      Проверь свои<br/>
+      <span class="accent-word">знания</span><br/>
+      по информатике
+    </h1>
+    <p class="hero-desc">
+      Тесты автоматически подстраиваются под твой уровень.
+      Чем больше правильных ответов — тем сложнее вопросы.
+      30+ вопросов в каждой теме.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">6</span>
+        <span class="stat-label">тем</span>
+      </div>
+      <div class="stat-divider">//</div>
+      <div class="stat-item">
+        <span class="stat-num">180+</span>
+        <span class="stat-label">вопросов</span>
+      </div>
+      <div class="stat-divider">//</div>
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label">уровня</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="topics-grid" id="topicsGrid">
+      <!-- JS generated -->
+    </div>
+  </div>
+</main>
+
+<div class="scroll-hint">ВЫБЕРИ ТЕМУ И НАЧНИ →</div>
+
+<!-- Floating decorations -->
+<div class="deco deco-1">01</div>
+<div class="deco deco-2">10</div>
+<div class="deco deco-3">11</div>
+<div class="deco deco-4">00</div>
+```
+
+  </div>
+
+  <!-- ===== ЭКРАН: ТЕСТ ===== -->
+
+  <div class="screen" id="screen-test">
+    <div class="test-sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-bracket">[</span>IT<span class="logo-bracket">]</span>
+      </div>
+      <div class="sidebar-topic" id="sidebarTopic">—</div>
+
+```
+  <div class="progress-block">
+    <div class="progress-label">ПРОГРЕСС</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <div class="progress-nums">
+      <span id="currentQ">0</span> / <span id="totalQ">30</span>
+    </div>
+  </div>
+
+  <div class="level-block">
+    <div class="level-label">УРОВЕНЬ СЛОЖНОСТИ</div>
+    <div class="level-dots" id="levelDots">
+      <span class="dot" data-lv="1"></span>
+      <span class="dot" data-lv="2"></span>
+      <span class="dot" data-lv="3"></span>
+    </div>
+    <div class="level-name" id="levelName">Начальный</div>
+  </div>
+
+  <div class="streak-block">
+    <div class="streak-label">СЕРИЯ</div>
+    <div class="streak-count" id="streakCount">0</div>
+    <div class="streak-sub">правильных подряд</div>
+  </div>
+
+  <button class="btn-quit" id="btnQuit">✕ Выйти</button>
+</div>
+
+<div class="test-main">
+  <div class="question-header">
+    <div class="q-number" id="qNumber">Вопрос 1</div>
+    <div class="q-difficulty" id="qDifficulty">
+      <span class="diff-badge" id="diffBadge">ЛЁГКИЙ</span>
+    </div>
+  </div>
+
+  <div class="question-card" id="questionCard">
+    <div class="question-text" id="questionText">Загрузка...</div>
+      <div class="code-block" id="codeBlock" style="display:none">
+      <pre><code id="codeContent"></code></pre>
+    </div>
+  </div>
+
+  <div class="answers-grid" id="answersGrid">
+    <!-- JS generated -->
+  </div>
+
+  <div class="feedback-bar" id="feedbackBar" style="display:none">
+    <div class="feedback-icon" id="feedbackIcon"></div>
+    <div class="feedback-text" id="feedbackText"></div>
+    <button class="btn-next" id="btnNext">Следующий вопрос →</button>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ===== ЭКРАН: РЕЗУЛЬТАТЫ ===== -->
+
+  <div class="screen" id="screen-result">
+    <div class="result-container">
+      <div class="result-header">
+        <div class="result-logo">[ИТОГИ]</div>
+        <div class="result-topic" id="resultTopic">—</div>
+      </div>
+
+```
+  <div class="result-score-wrap">
+    <svg class="score-ring" viewBox="0 0 200 200">
+      <circle class="ring-bg" cx="100" cy="100" r="85"/>
+      <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="85"
+        stroke-dasharray="534" stroke-dashoffset="534"/>
+    </svg>
+    <div class="score-inner">
+      <div class="score-percent" id="scorePercent">0%</div>
+      <div class="score-label">результат</div>
+    </div>
+  </div>
+
+  <div class="result-stats">
+    <div class="res-stat">
+      <div class="res-num correct" id="resCorrect">0</div>
+      <div class="res-lbl">Верно</div>
+    </div>
+    <div class="res-stat">
+      <div class="res-num wrong" id="resWrong">0</div>
+      <div class="res-lbl">Неверно</div>
+    </div>
+    <div class="res-stat">
+      <div class="res-num" id="resTotal">0</div>
+      <div class="res-lbl">Всего</div>
+    </div>
+    <div class="res-stat">
+      <div class="res-num accent" id="resMaxStreak">0</div>
+      <div class="res-lbl">Макс. серия</div>
+    </div>
+  </div>
+
+  <div class="result-message" id="resultMessage"></div>
+
+  <div class="result-levels" id="resultLevels">
+    <!-- level breakdown -->
+  </div>
+
+  <div class="result-actions">
+    <button class="btn-primary" id="btnRetry">↺ Пройти снова</button>
+    <button class="btn-secondary" id="btnHome">← На главную</button>
+  </div>
+</div>
+
+<!-- particles -->
+<div class="particles" id="particles"></div>
+```
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
